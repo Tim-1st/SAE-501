@@ -494,7 +494,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
   - Note : Une fonctionnalité semblable est déjà présente dans la partie admin, inspirez-vous en
 - [X] Afficher la liste des articles **actifs** sur la page d'accueil
   - Pour rappel, vous avez déjà le code pour, les articles sont déjà injectés dans la page d'accueil (`src/pages/front-end/index.njk`), il faut juste les afficher
-- [ ] Mettre en place un système de pagination pour les articles sur la page d'accueil
+- [X] Mettre en place un système de pagination pour les articles sur la page d'accueil
 - [ ] **Sans javascript**, afficher une barre de progression sur les articles au fur et à mesure de la lecture grâce à la propriété CSS [animation-timeline](https://developer.mozilla.org/fr/docs/Web/CSS/animation-timeline)
   - Google propose un exemple sur son site. [Voir exemple](https://developer.chrome.com/docs/css-ui/scroll-driven-animations?hl=fr#demo_reading_progress_indicator)
   - [Vous avez un autre exemple sur le site scroll-driven-animations.style](https://scroll-driven-animations.style/demos/progress-bar/css/)
@@ -543,7 +543,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
   - Dépendamment de l'outil, **vous devrez écouter un évènement pour la validation du formulaire**
 - [ ] Afficher le détail d'un message dans une page dédiée
 - [ ] Terminer les fonctionnalités implicites. Exemple : corriger les liens qui vont vers des 404, etc.
-- [ ] Mettre les membres du groupe dans le pied de page (fichier `src/layouts/back-end/base.njk`)
+- [X] Mettre les membres du groupe dans le pied de page (fichier `src/layouts/back-end/base.njk`)
 - [ ] Permettre l'activation / désactivation d'un article depuis la liste des articles
 - [ ] Proposer un système de thème au niveau des couleurs dans l'administration. Présentement tout tourne autour du bleu, proposez un moyen de changer la couleur pour chaque utilisateur
   - **Vous ne devez pas utiliser une base de données pour stocker la valeur**
