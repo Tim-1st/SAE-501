@@ -541,7 +541,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
 - [ ] Ajouter une validation côté client des formulaires (SAE, Auteur et Article)
   - Vous pouvez utiliser un outil comme [zod.js](https://zod.dev/) (déjà installé, voir `code/database/models/author.js`)
   - Dépendamment de l'outil, **vous devrez écouter un évènement pour la validation du formulaire**
-- [ ] Afficher le détail d'un message dans une page dédiée
+- [X] Afficher le détail d'un message dans une page dédiée
 - [ ] Terminer les fonctionnalités implicites. Exemple : corriger les liens qui vont vers des 404, etc.
 - [ ] Mettre les membres du groupe dans le pied de page (fichier `src/layouts/back-end/base.njk`)
 - [ ] Permettre l'activation / désactivation d'un article depuis la liste des articles
