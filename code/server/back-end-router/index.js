@@ -7,6 +7,7 @@ import parseManifest from "#server/utils/parse-manifest.js";
 import saeRouter from "./sae.js";
 import articleRouter from "./article.js";
 import authorsRouter from "./author.js";
+import { ressourceNameInApi } from "./utils.js";
 
 const router = express.Router();
 
@@ -27,6 +28,26 @@ router.use(async (_req, res, next) => {
 router.use(saeRouter);
 router.use(articleRouter);
 router.use(authorsRouter);
+
+router.get("/messages/:id", routeName("message_detail"), async (req, res) => {
+    const response = await fetch(
+        `${res.locals.base_url}/api/${ressourceNameInApi.messages}/${req.params.id}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        return res.status(response.status).render("pages/back-end/messages/detail.njk", {
+            message: {},
+            list_errors: data.list_errors,
+        });
+    }
+
+    res.render("pages/back-end/messages/detail.njk", {
+        message: data,
+        list_errors: [],
+    });
+});
 
 router.get("/", routeName("admin"), async (req, res) => {
     const NB_ITEMS_PER_PAGE = 5;
