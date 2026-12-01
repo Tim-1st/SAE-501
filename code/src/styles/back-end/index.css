@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+:root {
+    --theme-primary: #2563eb;
+    --theme-light: #dbeafe;
+    --theme-dark: #1e40af;
+}
+
 @view-transition {
     navigation: auto;
 }
@@ -65,8 +71,8 @@ body:has(dialog:modal) {
         background: linear-gradient(#fff 0 0) padding-box,
             linear-gradient(
                 to bottom,
-                var(--color-sky-700),
-                var(--color-blue-700)
+                var(--theme-dark),
+                var(--theme-primary)
             );
         animation: clippath var(--animation-speed) infinite ease-in;
         border-radius: var(--radius-lg);
@@ -180,7 +186,7 @@ details summary::-webkit-details-marker {
 
 .page-active {
     &::after {
-        border-top-color: var(--color-blue-500);
+        border-top-color: var(--theme-primary);
         transform: scaleX(1);
 
         @starting-style {
@@ -191,7 +197,7 @@ details summary::-webkit-details-marker {
 
 .pagination-link {
     &::after {
-        border-top-color: var(--color-blue-200);
+        border-top-color: var(--theme-light);
         transform: scaleX(0);
     }
 
