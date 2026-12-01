@@ -434,11 +434,11 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
 ## Tâches à effectuer
 
 - [x] Lire les consignes
-- [ ] [Télécharger le code de départ la SAE](https://github.com/DanYellow/cours/raw/refs/heads/main/s5-developpement-front/s5-developpement-front-sae-501.ressources.zip)
-- [ ] Installer les dépendances [(voir partie "mise en place")](#mise-en-place)
-- [ ] S'approprier le code, faire des tests comme ajouter de nouvelles routes et pages...
-- [ ] Initialiser le projet sur GitHub [(voir partie "utilisation de git")](#utilisation-de-git)
-- [ ] **Ne pas modifier la page "a-propos", elle est complète et déjà responsive**
+- [X] [Télécharger le code de départ la SAE](https://github.com/DanYellow/cours/raw/refs/heads/main/s5-developpement-front/s5-developpement-front-sae-501.ressources.zip)
+- [X] Installer les dépendances [(voir partie "mise en place")](#mise-en-place)
+- [X] S'approprier le code, faire des tests comme ajouter de nouvelles routes et pages...
+- [X] Initialiser le projet sur GitHub [(voir partie "utilisation de git")](#utilisation-de-git)
+- [X] **Ne pas modifier la page "a-propos", elle est complète et déjà responsive**
 
 ### Site BUT et administration
 
@@ -519,7 +519,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
   - Lors de l'édition d'une SAE, il y a une limite de caractères, indiquez à l'utilisateur le nombre de caractères restants
 - [ ] Permettre à l'utilisateur mobile de changer de page grâce à la liste déroulante présente pour la pagination
   - Les listes déroulantes sont déjà présentes, il ne manque plus que l'interactivité avec le javascript
-- [ ] Afficher les messages envoyés depuis le formulaire de contact
+- [X] Afficher les messages envoyés depuis le formulaire de contact
   - Il n'y a pas de schéma pour les messages, nous le réaliserons ensemble
     - L'administration ne doit permettre que de lister les messages (GET) et le site front juste d'envoyer un message (POST)
   - Vous devez créer les api pour (POST et GET)
