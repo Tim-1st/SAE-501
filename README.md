@@ -513,13 +513,13 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
     - [Lire un fichier](https://nodejs.org/en/learn/manipulating-files/reading-files-with-nodejs)
     - [Ecrire un fichier](https://nodejs.org/en/learn/manipulating-files/writing-files-with-nodejs)
       - Note : Vous devez impérativement transformer le contenu à écrire en chaîne de caractères avant de l'écrire dans le fichier
-- [ ] Ajouter une section "Messages" (titre indicatif) sur la page d'accueil de l'administration listant les cinq derniers messages envoyés depuis le formulaire de contact
+- [X] Ajouter une section "Messages" (titre indicatif) sur la page d'accueil de l'administration listant les cinq derniers messages envoyés depuis le formulaire de contact
   - Cette route est gérée dans le fichier `server/back-end-router/index.js`, il faudra la compléter
 - [ ] Afficher en "temps réel" le nombre de caractères dans la balise &lt;textarea>
   - Lors de l'édition d'une SAE, il y a une limite de caractères, indiquez à l'utilisateur le nombre de caractères restants
 - [ ] Permettre à l'utilisateur mobile de changer de page grâce à la liste déroulante présente pour la pagination
   - Les listes déroulantes sont déjà présentes, il ne manque plus que l'interactivité avec le javascript
-- [ ] Afficher les messages envoyés depuis le formulaire de contact
+- [X] Afficher les messages envoyés depuis le formulaire de contact
   - Il n'y a pas de schéma pour les messages, nous le réaliserons ensemble
     - L'administration ne doit permettre que de lister les messages (GET) et le site front juste d'envoyer un message (POST)
   - Vous devez créer les api pour (POST et GET)
@@ -541,7 +541,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
 - [ ] Ajouter une validation côté client des formulaires (SAE, Auteur et Article)
   - Vous pouvez utiliser un outil comme [zod.js](https://zod.dev/) (déjà installé, voir `code/database/models/author.js`)
   - Dépendamment de l'outil, **vous devrez écouter un évènement pour la validation du formulaire**
-- [ ] Afficher le détail d'un message dans une page dédiée
+- [X] Afficher le détail d'un message dans une page dédiée
 - [ ] Terminer les fonctionnalités implicites. Exemple : corriger les liens qui vont vers des 404, etc.
 - [X] Mettre les membres du groupe dans le pied de page (fichier `src/layouts/back-end/base.njk`)
 - [ ] Permettre l'activation / désactivation d'un article depuis la liste des articles
