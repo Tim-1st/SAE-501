@@ -524,7 +524,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
     - L'administration ne doit permettre que de lister les messages (GET) et le site front juste d'envoyer un message (POST)
   - Vous devez créer les api pour (POST et GET)
   - N'oubliez pas d'ajouter les routes pour accéder aux messages depuis l'administration dans le dossier `./server/back-end-router/`
-- [ ] Permettre de créer, éditer un article
+- [X] Permettre de créer, éditer un article
   - Toutes les routes d'API sont déjà prêtes pour manipuler la base de données. Il faut créer les pages associées
   - **Le champ permettant l'upload d'images doit impérativement s'appeller "image" (attribut "name"), sinon ça ne fonctionnera pas**
   - La suppression et le listage sont déjà gérés
@@ -534,7 +534,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
       - [En savoir plus sur le lazy loading des &lt;iframe>](https://web.dev/articles/iframe-lazy-loading)
   - Inspirez-vous de ce qui a déjà été fait pour la partie SAE, partie qui est complète
   - La gestion de l'auteur doit être réalisée avec la balise &lt;datalist> ou un plugin comme TomSelect ou choicesjs (pas installé et à préférer)
-- [ ] Permettre de créer, éditer, supprimer un auteur et lister les auteurs
+- [X] Permettre de créer, éditer, supprimer un auteur et lister les auteurs
   - Toutes les routes d'api sont déjà prêtes pour manipuler la base de données. Tout comme le routeur, à vous de le connecter au reste.
   - **Le champ permettant l'upload d'images doit impérativement s'appeller "image" (attribut "name"), sinon ça ne fonctionnera pas**
   - Inspirez-vous de ce qui a déjà été fait pour la partie SAE, partie qui est complète
