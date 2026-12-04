@@ -2,7 +2,8 @@ import fs from "node:fs";
 
 export const buildPayload = (body = {}, file = null) => {
     if (!file) {
-        return JSON.stringify(body);
+        // Un Blob JSON fait envoyer à fetch l'en-tête Content-Type: application/json
+        return new Blob([JSON.stringify(body)], { type: "application/json" });
     }
 
     const form = new FormData();
@@ -11,10 +12,8 @@ export const buildPayload = (body = {}, file = null) => {
         form.append(key, value);
     });
 
-    form.append(file.fieldname, fs.createReadStream(file.path), {
-        filename: file.originalname,
-        contentType: file.mimetype,
-    });
+    const content = new Blob([fs.readFileSync(file.path)], { type: file.mimetype });
+    form.append(file.fieldname, content, file.originalname);
 
     return form;
 };

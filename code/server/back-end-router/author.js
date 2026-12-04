@@ -9,8 +9,11 @@ import { buildPayload } from "#server/utils/build-payload.js";
 const base = "auteurs";
 const router = express.Router();
 
+// Une erreur dans une route async part vers la page d'erreur au lieu d'arrêter le serveur
+const catchErrors = (handler) => (req, res, next) => handler(req, res, next).catch(next);
+
 // Get multiple authors
-router.get(`/${base}`, async (req, res) => {
+router.get(`/${base}`, catchErrors(async (req, res) => {
     const queryParams = new URLSearchParams({ per_page: 7, ...req.query });
 
     let result = {};
@@ -24,80 +27,72 @@ router.get(`/${base}`, async (req, res) => {
     } else {
         listErrors = data.list_errors;
     }
- 
+
     res.render("pages/back-end/authors/list.njk", {
         list_authors: result,
         list_errors: listErrors,
     });
-});
+}));
 
-// Get or create author
-router.get([`/${base}/:id`, `/${base}/add`], async (req, res) => {
-    const isEdit = mongoose.Types.ObjectId.isValid(req.params.id);
+router
+    .route([`/${base}/:id([a-f0-9]{24})`, `/${base}/add`])
+    // Get or create author
+    .get(catchErrors(async (req, res) => {
+        const isEdit = mongoose.Types.ObjectId.isValid(req.params.id);
 
-    let result = {};
-    let listErrors = [];
+        let result = {};
+        let listErrors = [];
 
-    if (isEdit) {
-        const response = await fetch(`${res.locals.base_url}/api/${ressourceNameInApi.authors}/${req.params.id}`);
-        const data = await response.json();
+        if (isEdit) {
+            const response = await fetch(`${res.locals.base_url}/api/${ressourceNameInApi.authors}/${req.params.id}`);
+            const data = await response.json();
 
-        if (response.ok) {
-            result = data; 
-        } else {
-            listErrors = data.list_errors;
+            if (response.ok) {
+                result = data;
+            } else {
+                listErrors = data.list_errors;
+            }
         }
-    }
 
-    res.render("/", {
-        author: result,
-        list_errors: listErrors,
-        is_edit: isEdit,
-    });
-});
-
-// Create or update author
-router.post([`/${base}/:id`, `/${base}/add`], upload.single("image"), async (req, res) => {
-    let ressource = {};
-    const isEdit = mongoose.Types.ObjectId.isValid(req.params.id);
-    let listErrors = [];
-    let options = {
-        body: buildPayload(req.body, req.file),
-    };
-    
-    let url = '';
-    if (isEdit) {
-        options = {
-            ...options,
-            method: "PUT",
-        };
-        url = `${res.locals.base_url}/api/${ressourceNameInApi.authors}/${req.params.id}`;
-    } else {
-        options = {
-            ...options,
-            method: "POST",
-        };
-        url = `${res.locals.base_url}/api/${ressourceNameInApi.authors}`;
-    }
-
-    const response = await fetch(url, options);
-    const data = await response.json();
-
-    if (response.ok) {
-        ressource = data;
-    } else {
-        listErrors = data.list_errors; 
-    }
-
-    if (listErrors.length || isEdit) {
-        res.render("", {
-            author: ressource,
+        res.render("pages/back-end/authors/add-edit.njk", {
+            author: result,
             list_errors: listErrors,
             is_edit: isEdit,
         });
-    } else {
-        res.redirect(`${res.locals.admin_url}/${base}`);
-    }
-});
+    }))
+    // Create or update author
+    .post(upload.single("image"), catchErrors(async (req, res) => {
+        let ressource = {};
+        let listErrors = [];
+        const isEdit = mongoose.Types.ObjectId.isValid(req.params.id);
+
+        const url = isEdit
+            ? `${res.locals.base_url}/api/${ressourceNameInApi.authors}/${req.params.id}`
+            : `${res.locals.base_url}/api/${ressourceNameInApi.authors}`;
+
+        const response = await fetch(url, {
+            method: isEdit ? "PUT" : "POST",
+            body: buildPayload(req.body, req.file),
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+            ressource = data;
+            req.flash("success", isEdit ? "Element mis à jour" : "Element crée");
+        } else {
+            listErrors = data.list_errors ?? ["Une erreur est survenue."];
+            ressource = data.ressource;
+        }
+
+        if (isEdit || listErrors.length) {
+            res.render("pages/back-end/authors/add-edit.njk", {
+                author: ressource,
+                list_errors: listErrors,
+                is_edit: isEdit,
+            });
+        } else {
+            res.redirect(`${res.locals.admin_url}/${base}`);
+        }
+    }));
 
 export default router;

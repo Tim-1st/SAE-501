@@ -44,7 +44,7 @@ router.get("/a-propos(.html)?", routeName("about"), async (_req, res) => {
 });
 
 // Détail d'un article
-router.get("/articles/:id", routeName("article"), async (req, res, next) => {
+router.get("/articles/:id([a-f0-9]{24})", routeName("article"), async (req, res, next) => {
     let article = null;
     try {
         const response = await fetch(`${res.locals.base_url}/api/articles/${req.params.id}`);
@@ -62,24 +62,26 @@ router.get("/articles/:id", routeName("article"), async (req, res, next) => {
     });
 });
 
-// route sur les médias
-router.get("/sur-les-medias(.html)?", routeName("media"), async (_req, res) => {
-    res.render("pages/front-end/media.njk");
-});
+// Détail d'un auteur et liste de ses articles
+router.get("/auteurs/:id([a-f0-9]{24})", routeName("author"), async (req, res, next) => {
+    let author = null;
+    try {
+        const response = await fetch(`${res.locals.base_url}/api/authors/${req.params.id}?per_page=20`);
+        author = await response.json();
+    } catch (_error) {}
 
-// route lieux de vie
-router.get("/lieux(.html)?", routeName("location"), async (_req, res) => {
-    res.render("pages/front-end/location.njk");
-});
+    // Auteur introuvable : on passe à la route suivante (404)
+    if (!author?._id) {
+        return next();
+    }
 
-// route contact
-router.get("/contact(.html)?", routeName("contact"), async (_req, res) => {
-    res.render("pages/front-end/contact.njk");
-});
+    // L'API renvoie tous les articles de l'auteur : on ne garde que les articles actifs
+    const articles = (author.list_articles ?? []).filter((item) => item.is_active);
 
-// route détail article
-router.get("/article/:slug", routeName("article"), async (_req, res) => {
-    res.render("pages/front-end/article.njk");
+    // On n'accepte qu'une couleur hexadécimale valide
+    const bubbleColor = /^#[0-9a-f]{6}$/i.test(author.color ?? "") ? author.color : "#005A47";
+
+    res.render("pages/front-end/author.njk", { author, articles, bubble_color: bubbleColor });
 });
 
 export default router;
