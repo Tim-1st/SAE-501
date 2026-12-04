@@ -433,8 +433,10 @@ router.put(
         }
 
         try {
+            const currentImage = "delete_file_image" in req.body ? "" : oldRessource?.image;
             const payloadValidated = AuthorZodSchema.parse({
                 ...req.body,
+                image: currentImage,
                 ...imagePayload,
             });
             const ressource = await Author.findOneAndUpdate(
