@@ -1,14 +1,13 @@
+
 import express from "express";
-import { ZodError } from "zod";
 
-import Message, { MessageZodSchema } from "#models/message.js";
-import routeName from "#server/utils/name-route.middleware.js";
-
-import { mapZodErrors } from "#database/error-messages.js";
+import Message, { MessageZodSchema } from "../../database/models/message.js";
 
 const router = express.Router();
+
 const base = "messages";
 
+// Récupérer les 5 derniers messages
 router.get(`/${base}`, async (req, res) => {
     try {
         const listMessages = await Message.find()
@@ -16,7 +15,7 @@ router.get(`/${base}`, async (req, res) => {
             .limit(5);
 
         return res.status(200).json(listMessages);
-    }      catch (error) {
+    } catch (error) {
         console.error("Erreur récupération messages :", error);
 
         return res.status(400).json({
@@ -25,32 +24,55 @@ router.get(`/${base}`, async (req, res) => {
     }
 });
 
-router.post(`/${base}`, routeName("message_api"), async (req, res) => {
-    let listErrors = [];
-
+// Récupérer un message par son identifiant
+router.get(`/${base}/:id`, async (req, res) => {
     try {
-        // On valide, via zod, le format des données.
-        // Si ça se passe mal, zod va automatique lever une erreur
-        // ce qui nous fera sortir du try et atterrir dans le catch
-        // où une erreur sera revoyée sous format json
-        const payloadValidated = MessageZodSchema.parse(req.body);
-        const ressource = new Message(payloadValidated);
-        await ressource.save();
+        const { id } = req.params;
 
-        return res.status(201).json(ressource);
+        if (!/^[a-f0-9]{24}$/i.test(id)) {
+            return res.status(400).json({
+                list_errors: ["Identifiant de message invalide"],
+            });
+        }
+
+        const message = await Message.findById(id);
+
+        if (!message) {
+            return res.status(404).json({
+                list_errors: ["Ce message n'existe pas"],
+            });
+        }
+
+        return res.status(200).json(message);
     } catch (error) {
-        if (error instanceof ZodError) {
-            listErrors.push(...mapZodErrors(error.issues));
+        console.error("Erreur récupération message :", error);
+
+        return res.status(400).json({
+            list_errors: ["Impossible de récupérer ce message"],
+        });
+    }
+});
+
+// Créer un nouveau message
+router.post(`/${base}`, async (req, res) => {
+    try {
+        const data = MessageZodSchema.parse(req.body);
+
+        const newMessage = new Message(data);
+        await newMessage.save();
+
+        return res.status(201).json(newMessage);
+    } catch (error) {
+        console.error("Erreur création message :", error);
+
+        if (error.name === "ZodError") {
+            return res.status(400).json({
+                list_errors: error.issues.map((issue) => issue.message),
+            });
         }
 
         return res.status(400).json({
-            list_errors: [
-                ...(
-                    listErrors || [{ message: "Quelque chose s'est mal passé" }]
-                ).map((val) => val.message),
-            ],
-            ressource: req.body,
-            error_fields: listErrors.map((val) => val.field),
+            list_errors: ["Impossible de créer le message"],
         });
     }
 });

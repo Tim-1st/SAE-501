@@ -1,0 +1,59 @@
+
+{% extends "layouts/back-end/base.njk" %}
+
+{% block title %}Détail du message{% endblock %}
+
+{% set active_menu_item = "messages" %}
+
+{% block main %}
+    <div class="bg-white rounded-2xl shadow-md p-6">
+        {% include "components/back-end/breadcrumb.njk" %}
+
+        <a
+            href="{{ admin_url }}"
+            class="text-blue-700 hover:text-blue-900 underline"
+        >
+            ← Retour à la liste des messages
+        </a>
+
+        {% for error in list_errors %}
+            <p class="rounded-lg p-3 bg-red-100 text-red-800 border border-red-700 mt-4">
+                {{ error }}
+            </p>
+        {% endfor %}
+
+        {% if message._id %}
+            <h1 class="text-4xl mt-6 mb-6">
+                Détail du message
+            </h1>
+
+            <div class="space-y-4">
+                <p>
+                    <strong>Expéditeur :</strong>
+                    {{ message.firstname }} {{ message.lastname }}
+                </p>
+
+                <p>
+                    <strong>E-mail :</strong>
+                    <a href="mailto:{{ message.email }}" class="text-blue-700 underline">
+                        {{ message.email }}
+                    </a>
+                </p>
+
+                <p>
+                    <strong>Date de réception :</strong>
+                    {% if message.created_at %}
+                        {{ message.created_at|date("dd/LL/yyyy à HH:mm") }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </p>
+
+                <div>
+                    <strong>Message :</strong>
+                    <p class="mt-2 whitespace-pre-wrap">{{ message.message }}</p>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
