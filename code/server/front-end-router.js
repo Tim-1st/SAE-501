@@ -44,7 +44,7 @@ router.get("/a-propos(.html)?", routeName("about"), async (_req, res) => {
 });
 
 // Détail d'un article
-router.get("/articles/:id", routeName("article"), async (req, res, next) => {
+router.get("/articles/:id([a-f0-9]{24})", routeName("article"), async (req, res, next) => {
     let article = null;
     try {
         const response = await fetch(`${res.locals.base_url}/api/articles/${req.params.id}`);
@@ -60,24 +60,37 @@ router.get("/articles/:id", routeName("article"), async (req, res, next) => {
         article,
         videoId: extractYoutubeId(article.yt_video_id),
     });
-// route sur les médias
-router.get("/sur-les-medias(.html)?", routeName("media"), async (_req, res) => {
-    res.render("pages/front-end/media.njk");
 });
 
-// route lieux de vie
-router.get("/lieux(.html)?", routeName("location"), async (_req, res) => {
-    res.render("pages/front-end/location.njk");
-});
+// Détail d'un auteur et liste de ses articles
+router.get("/auteurs/:id([a-f0-9]{24})", routeName("author"), async (req, res, next) => {
+    let author = null;
+    let articles = [];
 
-// route contact
-router.get("/contact(.html)?", routeName("contact"), async (_req, res) => {
-    res.render("pages/front-end/contact.njk");
-});
+    try {
+        const response = await fetch(`${res.locals.base_url}/api/authors/${req.params.id}`);
+        author = await response.json();
 
-// route détail article
-router.get("/article/:slug", routeName("article"), async (_req, res) => {
-    res.render("pages/front-end/article.njk");
+        if (author?._id) {
+            const queryParams = new URLSearchParams({
+                is_active: "true",
+                author: req.params.id,
+                per_page: "100",
+            });
+            const articlesResponse = await fetch(`${res.locals.base_url}/api/articles?${queryParams.toString()}`);
+            const articlesData = await articlesResponse.json();
+
+            // On filtre aussi ici, au cas où l'API ignorerait le paramètre "author"
+            articles = (articlesData.data ?? []).filter((item) => item.author?._id === req.params.id);
+        }
+    } catch (_error) {}
+
+    // Auteur introuvable : on passe à la route suivante (404)
+    if (!author?._id) {
+        return next();
+    }
+
+    res.render("pages/front-end/author.njk", { author, articles });
 });
 
 export default router;
