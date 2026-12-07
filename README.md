@@ -463,7 +463,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
 
 ### Site BUT
 
-- [ ] Compléter l'intégration à partir de la maquette Adobe XD
+- [X] Compléter l'intégration à partir de la maquette Adobe XD
   - [Accéder à la maquette Adobe XD](https://xd.adobe.com/view/95c93a87-3bd9-475d-8adf-6d6937baace9-c09a/)
   - Vous devez utiliser nunjucks, un gabarit de base (`src/layouts/front-end/base.njk`) est là pour vous aider
   - La page "a-propos" est déjà faite. **Pas besoin de la modifier**
@@ -544,7 +544,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
 - [X] Afficher le détail d'un message dans une page dédiée
 - [ ] Terminer les fonctionnalités implicites. Exemple : corriger les liens qui vont vers des 404, etc.
 - [X] Mettre les membres du groupe dans le pied de page (fichier `src/layouts/back-end/base.njk`)
-- [ ] Permettre l'activation / désactivation d'un article depuis la liste des articles
+- [X] Permettre l'activation / désactivation d'un article depuis la liste des articles
 - [X] Proposer un système de thème au niveau des couleurs dans l'administration. Présentement tout tourne autour du bleu, proposez un moyen de changer la couleur pour chaque utilisateur
   - **Vous ne devez pas utiliser une base de données pour stocker la valeur**
   - Pour rendre les choses les plus simples possibles, vous ne proposerez que les [couleurs listées par tailwind](https://tailwindcss.com/docs/customizing-colors)
