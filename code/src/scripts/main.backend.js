@@ -17,6 +17,7 @@ import "./back-end/breadcrumb-modal.js";
 import "./back-end/flash-message.js";
 import "/src/scripts/store-scroll-position.utils";
 import "./back-end/theme.js";
+import "./back-end/character-counter.js";
 
 if (process.env.NODE_ENV === "development") {
     await import("./profiler-bar");
