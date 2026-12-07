@@ -23,6 +23,7 @@ export const AuthorZodSchema = z.object({
     bio: z
         .string()
         .max(300, 'Le champ "bio" ne peut pas dépasser 300 caractères'),
+    color: z.string().trim().optional(),
 });
 
 const authorSchema = new Schema({
@@ -53,7 +54,7 @@ const authorSchema = new Schema({
     ],
 });
 
-const HEX_COLOR_REGEX = /^#([0-9]{6}|[0-9]{3}|[0-9]{8}|[0-9]{4})$/i;
+const HEX_COLOR_REGEX = /^#([0-9a-f]{6}|[0-9a-f]{3}|[0-9a-f]{8}|[0-9a-f]{4})$/i;
 authorSchema.pre("save", function (next) {
     this.color = this.color.trim();
     if (!HEX_COLOR_REGEX.test(this.color)) {
@@ -64,12 +65,14 @@ authorSchema.pre("save", function (next) {
 });
 
 authorSchema.pre("findOneAndUpdate", function (next) {
-    try {
-        this._update.color = this._update.color.trim();
-        if (!HEX_COLOR_REGEX.test(this.color)) {
-            this._update.color = defaultColor;
+    const update = this.getUpdate();
+
+    if (typeof update?.color === "string") {
+        update.color = update.color.trim();
+        if (!HEX_COLOR_REGEX.test(update.color)) {
+            update.color = defaultColor;
         }
-    } catch {}
+    }
 
     next();
 });

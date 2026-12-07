@@ -3,6 +3,7 @@ import "/src/styles/hero.css";
 import "/src/styles/index.css";
 import "/src/styles/tailwind.css";
 import "/src/styles/scroll-shadow.css";
+import "../styles/reading-progress.css";
 import "./front-end/contact-form.js";
 import "./front-end/article-comments.js";
 

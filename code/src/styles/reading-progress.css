@@ -1,0 +1,41 @@
+/* Barre de progression de lecture (page article)
+   Fonctionne uniquement sur les navigateurs qui gèrent animation-timeline (Chrome) */
+
+@keyframes reading-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* Par défaut la barre est cachée : les navigateurs sans animation-timeline n'en affichent pas */
+.reading-progress {
+    display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+    .reading-progress {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        width: 100%;
+        height: 0.375rem;
+        background-color: #ef509f;
+        transform-origin: 0 50%;
+        animation: reading-progress auto linear both;
+        /* Après le raccourci "animation", sinon il est remis à zéro */
+        animation-timeline: scroll(root block);
+    }
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+    .reading-progress {
+        display: none;
+    }
+}
