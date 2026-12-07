@@ -65,9 +65,24 @@ router.get("/articles/:id([a-f0-9]{24})", routeName("article"), async (req, res,
 // Détail d'un auteur et liste de ses articles
 router.get("/auteurs/:id([a-f0-9]{24})", routeName("author"), async (req, res, next) => {
     let author = null;
+    let articles = [];
+
     try {
-        const response = await fetch(`${res.locals.base_url}/api/authors/${req.params.id}?per_page=20`);
+        const response = await fetch(`${res.locals.base_url}/api/authors/${req.params.id}`);
         author = await response.json();
+
+        if (author?._id) {
+            const queryParams = new URLSearchParams({
+                is_active: "true",
+                author: req.params.id,
+                per_page: "100",
+            });
+            const articlesResponse = await fetch(`${res.locals.base_url}/api/articles?${queryParams.toString()}`);
+            const articlesData = await articlesResponse.json();
+
+            // On filtre aussi ici, au cas où l'API ignorerait le paramètre "author"
+            articles = (articlesData.data ?? []).filter((item) => item.author?._id === req.params.id);
+        }
     } catch (_error) {}
 
     // Auteur introuvable : on passe à la route suivante (404)
@@ -75,13 +90,15 @@ router.get("/auteurs/:id([a-f0-9]{24})", routeName("author"), async (req, res, n
         return next();
     }
 
-    // L'API renvoie tous les articles de l'auteur : on ne garde que les articles actifs
-    const articles = (author.list_articles ?? []).filter((item) => item.is_active);
+    res.render("pages/front-end/author.njk", { author, articles });
+});
 
-    // On n'accepte qu'une couleur hexadécimale valide
-    const bubbleColor = /^#[0-9a-f]{6}$/i.test(author.color ?? "") ? author.color : "#005A47";
+router.get("/lieux(.html)?", routeName("location"), (_req, res) => {
+    res.render("pages/front-end/location.njk");
+});
 
-    res.render("pages/front-end/author.njk", { author, articles, bubble_color: bubbleColor });
+router.get("/sur-les-medias(.html)?", routeName("media"), (_req, res) => {
+    res.render("pages/front-end/media.njk");
 });
 
 export default router;

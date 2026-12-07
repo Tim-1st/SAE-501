@@ -33,5 +33,43 @@
     </article>
 
     {# Emplacement réservé à la Personne B : commentaires #}
-    <section id="commentaires"></section>
+    
+<section id="commentaires" data-article-id="{{ article._id }}" class="my-8">
+    <h2 class="text-2xl font-bold mb-4">Commentaires</h2>
+
+    <form id="comment-form" class="my-4">
+        <label for="comment-content" class="block font-semibold mb-2">
+            Ajouter un commentaire
+        </label>
+
+        <textarea
+            id="comment-content"
+            name="content"
+            rows="4"
+            required
+            class="w-full rounded-lg border p-3"
+            placeholder="Écrivez votre commentaire..."
+        ></textarea>
+
+        <p id="comment-error" class="text-red-600 my-2" role="alert" hidden></p>
+
+        <button type="submit" class="my-2 rounded-lg px-4 py-2 bg-[#005A47] text-white">
+            Envoyer
+        </button>
+    </form>
+
+    <p id="comment-success" class="text-green-700 my-2" role="status" hidden>
+        Votre commentaire a bien été ajouté.
+    </p>
+
+    <div id="comment-list" class="space-y-4"></div>
+
+    <template id="comment-template">
+        <article class="rounded-lg border p-4">
+            <p class="comment-content"></p>
+            <time class="comment-date block text-sm text-gray-500 mt-2"></time>
+        </article>
+    </template>
+</section>
+
 {% endblock %}
