@@ -93,4 +93,12 @@ router.get("/auteurs/:id([a-f0-9]{24})", routeName("author"), async (req, res, n
     res.render("pages/front-end/author.njk", { author, articles });
 });
 
+router.get("/lieux(.html)?", routeName("location"), (_req, res) => {
+    res.render("pages/front-end/location.njk");
+});
+
+router.get("/sur-les-medias(.html)?", routeName("media"), (_req, res) => {
+    res.render("pages/front-end/media.njk");
+});
+
 export default router;
