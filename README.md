@@ -438,7 +438,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
 - [x] Installer les dépendances [(voir partie "mise en place")](#mise-en-place)
 - [x] S'approprier le code, faire des tests comme ajouter de nouvelles routes et pages...
 - [x] Initialiser le projet sur GitHub [(voir partie "utilisation de git")](#utilisation-de-git)
-- [ ] **Ne pas modifier la page "a-propos", elle est complète et déjà responsive**
+- [X] **Ne pas modifier la page "a-propos", elle est complète et déjà responsive**
 
 ### Site BUT et administration
 
@@ -495,12 +495,12 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
 - [X] Afficher la liste des articles **actifs** sur la page d'accueil
   - Pour rappel, vous avez déjà le code pour, les articles sont déjà injectés dans la page d'accueil (`src/pages/front-end/index.njk`), il faut juste les afficher
 - [X] Mettre en place un système de pagination pour les articles sur la page d'accueil
-- [ ] **Sans javascript**, afficher une barre de progression sur les articles au fur et à mesure de la lecture grâce à la propriété CSS [animation-timeline](https://developer.mozilla.org/fr/docs/Web/CSS/animation-timeline)
+- [X] **Sans javascript**, afficher une barre de progression sur les articles au fur et à mesure de la lecture grâce à la propriété CSS [animation-timeline](https://developer.mozilla.org/fr/docs/Web/CSS/animation-timeline)
   - Google propose un exemple sur son site. [Voir exemple](https://developer.chrome.com/docs/css-ui/scroll-driven-animations?hl=fr#demo_reading_progress_indicator)
   - [Vous avez un autre exemple sur le site scroll-driven-animations.style](https://scroll-driven-animations.style/demos/progress-bar/css/)
     - Ce site contient plein d'exemples concernant cette nouvelle API très pratique
   - Note : A l'heure actuelle, ceci ne fonctionne que sur Chrome, gérez que ce navigateur
-- [ ] Ajouter une page affichant en détails un auteur
+- [X] Ajouter une page affichant en détails un auteur
   - Cette page n'existe pas, à vous de faire le design
   - Il y a déjà une url pour récupérer ces informations (voir swagger ou postman)
   - La couleur de la bulle change en fonction de l'auteur (optionnel)
@@ -515,7 +515,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
       - Note : Vous devez impérativement transformer le contenu à écrire en chaîne de caractères avant de l'écrire dans le fichier
 - [X] Ajouter une section "Messages" (titre indicatif) sur la page d'accueil de l'administration listant les cinq derniers messages envoyés depuis le formulaire de contact
   - Cette route est gérée dans le fichier `server/back-end-router/index.js`, il faudra la compléter
-- [ ] Afficher en "temps réel" le nombre de caractères dans la balise &lt;textarea>
+- [X] Afficher en "temps réel" le nombre de caractères dans la balise &lt;textarea>
   - Lors de l'édition d'une SAE, il y a une limite de caractères, indiquez à l'utilisateur le nombre de caractères restants
 - [ ] Permettre à l'utilisateur mobile de changer de page grâce à la liste déroulante présente pour la pagination
   - Les listes déroulantes sont déjà présentes, il ne manque plus que l'interactivité avec le javascript
