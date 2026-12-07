@@ -486,7 +486,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
   - Afficher le nom de l'auteur (mettre une valeur par défaut si un article n'a pas d'auteur) avec un lien vers le détail de l'auteur listant tous ses articles
   - Note : Pour la vidéo YouTube, elle est facultative, toutefois vous devez permettre à l'utilisateur de mettre l'URL de la vidéo, l'url d'iframe ou juste l'id de la vidéo
   - Note 2 : N'oubliez pas que YouTube propose également des shorts, on doit également pouvoir les utiliser
-- [ ] Permettre, de façon asynchrone, d'ajouter un commentaire à un article et l'afficher
+- [X] Permettre, de façon asynchrone, d'ajouter un commentaire à un article et l'afficher
   - Pour gérer les messages plus facilement, aidez-vous de la balise &lt;template>
 - [X] Indiquer dans la navigation la page courante et changer la couleur de la bulle en fonction de la page
   - Il faudra utiliser une variable nunjucks
