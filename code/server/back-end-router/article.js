@@ -85,8 +85,8 @@ router
         let ressource = {};
         let listErrors = [];
 
-        // Une case décochée n'est pas envoyée par le navigateur
-        req.body.is_active = req.body.is_active === "true" ? "true" : "false";
+        // Un texte vide est le seul moyen d'envoyer "inactif" à l'API.
+        req.body.is_active = req.body.is_active === "true" ? "true" : "";
 
         // Vidéo YouTube : on vérifie le lien, puis on enregistre l'identifiant seul
         const videoValue = (req.body.yt_video_id ?? "").trim();
@@ -123,5 +123,49 @@ router
             res.redirect(`${res.locals.admin_url}/${base}`);
         }
     }));
+
+// Activer ou désactiver un article depuis la liste
+router.post(`/${base}/:id([a-f0-9]{24})/toggle-active`, catchErrors(async (req, res) => {
+    const articleUrl = `${res.locals.base_url}/api/${ressourceNameInApi.articles}/${req.params.id}`;
+
+    // On revient sur la liste telle qu'on l'a quittée (page, tri), à condition de rester dans l'admin
+    const referer = req.get("referer");
+    const backUrl = referer?.startsWith(res.locals.admin_url)
+        ? referer
+        : `${res.locals.admin_url}/${base}`;
+
+    const response = await fetch(articleUrl);
+    const article = await response.json();
+
+    if (!response.ok) {
+        req.flash("error", "Article introuvable.");
+        return res.redirect(backUrl);
+    }
+
+    const willBeActive = !article.is_active;
+
+    // On renvoie tous les champs de l'article : seul is_active change
+    const updateResponse = await fetch(articleUrl, {
+        method: "PUT",
+        body: buildPayload({
+            title: article.title,
+            abstract: article.abstract,
+            content: article.content,
+            image: article.image,
+            yt_video_id: article.yt_video_id ?? "",
+            author: article.author?._id ?? article.author ?? "",
+            is_active: willBeActive ? "true" : "",
+        }),
+    });
+
+    if (!updateResponse.ok) {
+        const data = await updateResponse.json().catch(() => ({}));
+        req.flash("error", (data.list_errors ?? ["La modification a échoué."]).join(" "));
+        return res.redirect(backUrl);
+    }
+
+    req.flash("success", willBeActive ? "Article activé" : "Article désactivé");
+    res.redirect(backUrl);
+}));
 
 export default router;

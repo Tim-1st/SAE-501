@@ -1,0 +1,58 @@
+{% extends "layouts/front-end/base.njk" %}
+{% set page = "home" %}
+{% set color = bubble_color or "#ef509f" %}
+
+{% block title %}{{ author.firstname }} {{ author.lastname }}{% endblock %}
+
+{% block main %}
+    <section class="my-4">
+        <header class="flex flex-col sm:flex-row items-center gap-6 mb-10">
+            <div class="relative size-36 shrink-0">
+                <span class="absolute inset-0 rounded-full" style="background-color: {{ color }}" aria-hidden="true"></span>
+                {% if author.image %}
+                    <img class="absolute top-2 left-2 size-32 rounded-full object-cover" src="/uploads/{{ author.image }}" alt="">
+                {% endif %}
+            </div>
+
+            <div>
+                <h1 class="text-3xl font-bold">{{ author.firstname }} {{ author.lastname }}</h1>
+                {% if author.bio %}
+                    <p class="my-2">{{ author.bio | striptags(true) | escape | nl2br }}</p>
+                {% endif %}
+                <p class="text-gray-600">
+                    {% if articles.length == 0 %}
+                        Aucun article publié
+                    {% elif articles.length == 1 %}
+                        1 article publié
+                    {% else %}
+                        {{ articles.length }} articles publiés
+                    {% endif %}
+                </p>
+            </div>
+        </header>
+
+        <h2 class="text-2xl font-bold mb-4">Articles de {{ author.firstname }} {{ author.lastname }}</h2>
+
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for item in articles %}
+                <li>
+                    <a class="flex flex-col w-full h-full shadow-sm hocus:shadow-xl transition-shadow rounded-lg overflow-hidden" href="/articles/{{ item._id }}" data-testid="article-link">
+                        <div class="aspect-25/14 overflow-hidden">
+                            <img class="object-cover h-full w-full" src="/uploads/{{ item.image }}" alt="{{ item.title }}">
+                        </div>
+                        <section class="p-8 pb-11">
+                            <h3 class="text-2xl font-bold">{{ item.title }}</h3>
+                            <p>{{ item.abstract }}</p>
+                        </section>
+                    </a>
+                </li>
+            {% else %}
+                <li>Cet auteur n'a pas encore publié d'article.</li>
+            {% endfor %}
+        </ul>
+
+        <p class="mt-8">
+            <a href="/" class="text-[#005A47] hocus:text-black">Retour aux articles</a>
+        </p>
+    </section>
+{% endblock %}
