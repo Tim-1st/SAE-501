@@ -6,6 +6,7 @@ import "/src/styles/back-end/index.css";
 import "./back-end/delete-entry-modal.js";
 import "./back-end/preview-upload.js";
 import "./back-end/paste-clipboard-image.js";
+import "./back-end/form-validation.js";
 import "./back-end/reset-form.js";
 import "./back-end/delete-uploaded-image.js";
 import "./back-end/drag-n-drop-upload.js";
