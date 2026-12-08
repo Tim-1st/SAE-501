@@ -517,7 +517,7 @@ D'ailleurs, vous y trouverez quelques problèmes car ils ont été laissés volo
   - Cette route est gérée dans le fichier `server/back-end-router/index.js`, il faudra la compléter
 - [X] Afficher en "temps réel" le nombre de caractères dans la balise &lt;textarea>
   - Lors de l'édition d'une SAE, il y a une limite de caractères, indiquez à l'utilisateur le nombre de caractères restants
-- [ ] Permettre à l'utilisateur mobile de changer de page grâce à la liste déroulante présente pour la pagination
+- [X] Permettre à l'utilisateur mobile de changer de page grâce à la liste déroulante présente pour la pagination
   - Les listes déroulantes sont déjà présentes, il ne manque plus que l'interactivité avec le javascript
 - [X] Afficher les messages envoyés depuis le formulaire de contact
   - Il n'y a pas de schéma pour les messages, nous le réaliserons ensemble
